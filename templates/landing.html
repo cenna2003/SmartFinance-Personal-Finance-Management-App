@@ -1,0 +1,347 @@
+{% extends 'public_base.html' %}
+
+{% block title %}SmartFinance | Personal Finance With Clarity{% endblock %}
+{% block body_class %}public-page public-landing-page{% endblock %}
+
+{% block content %}
+<div class="landing-prime">
+    <div class="landing-prime-blur landing-prime-blur-one"></div>
+    <div class="landing-prime-blur landing-prime-blur-two"></div>
+    <div class="landing-prime-grid"></div>
+
+    <header class="landing-prime-nav-shell">
+        <div class="landing-prime-nav">
+            <a href="{% url 'finance:landing' %}" class="landing-prime-brand">
+                <span class="landing-prime-brand-mark">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </span>
+                <span class="landing-prime-brand-copy">
+                    <strong>SmartFinance</strong>
+                    <small>Personal finance workspace</small>
+                </span>
+            </a>
+
+            <nav class="landing-prime-links d-none d-lg-flex">
+                <a href="#features">Features</a>
+                <a href="#workflow">How it works</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#footer">Contact</a>
+            </nav>
+
+            <div class="landing-prime-actions">
+                <a href="{% url 'finance:login' %}" class="landing-prime-link-btn">Sign in</a>
+                <a href="{% url 'finance:signup' %}" class="landing-prime-primary-btn">Start free</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="landing-prime-hero container">
+        <div class="landing-prime-copy">
+            <span class="landing-prime-kicker">
+                <i class="bi bi-stars"></i>
+                Clearer money decisions, every day
+            </span>
+
+            <h1>Track spending, protect savings, and stay ahead of your monthly plan.</h1>
+
+            <p>
+                SmartFinance brings income, expenses, budgets, and reports into one polished space
+                so you can understand your money faster and act with more confidence.
+            </p>
+
+            <div class="landing-prime-cta">
+                <a href="{% url 'finance:signup' %}" class="landing-prime-primary-btn landing-prime-large-btn">
+                    <i class="bi bi-person-plus-fill"></i>
+                    Create account
+                </a>
+                <a href="{% url 'finance:login' %}" class="landing-prime-secondary-btn landing-prime-large-btn">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Sign in
+                </a>
+            </div>
+
+            <div class="landing-prime-proof">
+                <article>
+                    <strong>Budgets that stay visible</strong>
+                    <span>Catch pressure early and adjust before overspending builds up.</span>
+                </article>
+                <article>
+                    <strong>Clean monthly reporting</strong>
+                    <span>Review what changed without digging through messy records.</span>
+                </article>
+                <article>
+                    <strong>Faster daily tracking</strong>
+                    <span>Capture transactions quickly enough to stay consistent.</span>
+                </article>
+            </div>
+        </div>
+
+        <div class="landing-prime-stage">
+            <div class="landing-prime-stage-card">
+                <div class="landing-prime-stage-topbar">
+                    <div class="landing-prime-stage-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="landing-prime-stage-chip">Live overview</span>
+                </div>
+
+                <div class="landing-prime-stage-balance">
+                    <div>
+                        <span>Available balance</span>
+                        <strong>&#8377;1,42,500</strong>
+                    </div>
+                    <div class="landing-prime-stage-trend">
+                        <i class="bi bi-arrow-up-right"></i>
+                        <span>+12.8% this month</span>
+                    </div>
+                </div>
+
+                <div class="landing-prime-stage-stats">
+                    <article class="income">
+                        <span>Income</span>
+                        <strong>&#8377;84,000</strong>
+                        <small>Salary + side income</small>
+                    </article>
+                    <article class="expense">
+                        <span>Expenses</span>
+                        <strong>&#8377;38,400</strong>
+                        <small>Food, travel, bills</small>
+                    </article>
+                    <article class="savings">
+                        <span>Savings goal</span>
+                        <strong>68%</strong>
+                        <small>Emergency fund on track</small>
+                    </article>
+                </div>
+
+                <div class="landing-prime-stage-panel">
+                    <div class="landing-prime-stage-panel-head">
+                        <div>
+                            <strong>Budget progress</strong>
+                            <span>March plan</span>
+                        </div>
+                        <b>82% healthy</b>
+                    </div>
+
+                    <div class="landing-prime-bars">
+                        <div>
+                            <label>
+                                <span>Essentials</span>
+                                <span>74%</span>
+                            </label>
+                            <div class="landing-prime-bar"><span style="width: 74%"></span></div>
+                        </div>
+                        <div>
+                            <label>
+                                <span>Savings</span>
+                                <span>58%</span>
+                            </label>
+                            <div class="landing-prime-bar success"><span style="width: 58%"></span></div>
+                        </div>
+                        <div>
+                            <label>
+                                <span>Lifestyle</span>
+                                <span>41%</span>
+                            </label>
+                            <div class="landing-prime-bar warning"><span style="width: 41%"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="landing-prime-stage-feed">
+                    <div class="landing-prime-stage-row">
+                        <div class="landing-prime-stage-icon income">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                        <div>
+                            <strong>Salary credited</strong>
+                            <span>Main account</span>
+                        </div>
+                        <b class="up">+&#8377;65,000</b>
+                    </div>
+                    <div class="landing-prime-stage-row">
+                        <div class="landing-prime-stage-icon expense">
+                            <i class="bi bi-basket2-fill"></i>
+                        </div>
+                        <div>
+                            <strong>Groceries</strong>
+                            <span>Weekly essentials</span>
+                        </div>
+                        <b class="down">-&#8377;2,480</b>
+                    </div>
+                    <div class="landing-prime-stage-row">
+                        <div class="landing-prime-stage-icon savings">
+                            <i class="bi bi-piggy-bank-fill"></i>
+                        </div>
+                        <div>
+                            <strong>Emergency fund</strong>
+                            <span>Auto-transfer complete</span>
+                        </div>
+                        <b class="up">Goal funded</b>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-prime-float landing-prime-float-one">
+                <span>Budget health</span>
+                <strong>On track</strong>
+            </div>
+            <div class="landing-prime-float landing-prime-float-two">
+                <span>Reports ready</span>
+                <strong>PDF export</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-prime-band container">
+        <div class="landing-prime-band-grid">
+            <article>
+                <strong>Income, expense, budget, report</strong>
+                <span>Everything important stays in one place.</span>
+            </article>
+            <article>
+                <strong>Built for routine use</strong>
+                <span>Simple enough to keep updated throughout the month.</span>
+            </article>
+            <article>
+                <strong>Responsive and clean</strong>
+                <span>Works clearly across laptop and mobile screens.</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="landing-prime-section container" id="features">
+        <div class="landing-prime-heading">
+            <span>Features</span>
+            <h2>A modern finance home that helps you see what matters faster.</h2>
+            <p>Designed to feel calm, premium, and practical instead of crowded and overwhelming.</p>
+        </div>
+
+        <div class="landing-prime-feature-grid">
+            <article class="landing-prime-feature-card">
+                <div class="landing-prime-feature-icon indigo"><i class="bi bi-speedometer2"></i></div>
+                <h3>Command-center dashboard</h3>
+                <p>Open to a clean overview of cash flow, budget health, savings momentum, and recent activity.</p>
+            </article>
+            <article class="landing-prime-feature-card">
+                <div class="landing-prime-feature-icon blue"><i class="bi bi-arrow-left-right"></i></div>
+                <h3>Transaction clarity</h3>
+                <p>Track income and expenses with categories, notes, and better visual organization.</p>
+            </article>
+            <article class="landing-prime-feature-card">
+                <div class="landing-prime-feature-icon emerald"><i class="bi bi-pie-chart-fill"></i></div>
+                <h3>Budget control</h3>
+                <p>See monthly limits, understand risk early, and build better spending habits over time.</p>
+            </article>
+            <article class="landing-prime-feature-card">
+                <div class="landing-prime-feature-icon amber"><i class="bi bi-file-earmark-bar-graph-fill"></i></div>
+                <h3>Clean reporting</h3>
+                <p>Generate polished summaries whenever you need a monthly review or downloadable record.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="landing-prime-section container" id="workflow">
+        <div class="landing-prime-heading narrow">
+            <span>How it works</span>
+            <h2>Simple flow, better decisions.</h2>
+        </div>
+
+        <div class="landing-prime-step-grid">
+            <article class="landing-prime-step-card">
+                <div class="landing-prime-step-no">01</div>
+                <h3>Add your transactions</h3>
+                <p>Record income and expenses as they happen so your financial picture stays current.</p>
+            </article>
+            <article class="landing-prime-step-card">
+                <div class="landing-prime-step-no">02</div>
+                <h3>Set spending limits</h3>
+                <p>Create category budgets that reflect your real monthly priorities and obligations.</p>
+            </article>
+            <article class="landing-prime-step-card">
+                <div class="landing-prime-step-no">03</div>
+                <h3>Review and improve</h3>
+                <p>Use dashboard insights and reports to decide what to keep, reduce, or strengthen next.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="landing-prime-section container" id="benefits">
+        <div class="landing-prime-benefit-card">
+            <div class="landing-prime-benefit-copy">
+                <span>Why SmartFinance</span>
+                <h2>Professional enough for serious tracking, simple enough to keep using every week.</h2>
+                <p>
+                    Good finance software should reduce stress, not create more of it. SmartFinance gives you
+                    a calmer interface, cleaner summaries, and clearer next steps each month.
+                </p>
+            </div>
+
+            <div class="landing-prime-benefit-points">
+                <div>
+                    <strong>Clear monthly rhythm</strong>
+                    <span>Track, review, adjust, and move forward with less guesswork.</span>
+                </div>
+                <div>
+                    <strong>Less clutter</strong>
+                    <span>Clean cards, useful insights, and better focus on the numbers that matter.</span>
+                </div>
+                <div>
+                    <strong>Ready to export</strong>
+                    <span>Pull reports when you need to review, archive, or share your records.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-prime-cta-band">
+        <div class="container landing-prime-cta-card">
+            <div>
+                <span class="landing-prime-cta-label">Start with more clarity</span>
+                <h2>Make money management feel lighter, clearer, and easier to stay consistent with.</h2>
+            </div>
+            <div class="landing-prime-cta">
+                <a href="{% url 'finance:signup' %}" class="landing-prime-primary-btn">Create account</a>
+                <a href="{% url 'finance:login' %}" class="landing-prime-secondary-btn">Sign in</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-prime-footer" id="footer">
+        <div class="container landing-prime-footer-grid">
+            <div>
+                <a href="{% url 'finance:landing' %}" class="landing-prime-brand footer">
+                    <span class="landing-prime-brand-mark">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </span>
+                    <span class="landing-prime-brand-copy">
+                        <strong>SmartFinance</strong>
+                        <small>Personal finance workspace</small>
+                    </span>
+                </a>
+                <p>A cleaner place to track money, stay inside budget, and build more confident monthly habits.</p>
+            </div>
+            <div>
+                <h6>Product</h6>
+                <a href="#features">Features</a>
+                <a href="#workflow">How it works</a>
+                <a href="#benefits">Benefits</a>
+            </div>
+            <div>
+                <h6>Access</h6>
+                <a href="{% url 'finance:login' %}">Login</a>
+                <a href="{% url 'finance:signup' %}">Sign up</a>
+                <a href="{% url 'finance:password_reset' %}">Reset password</a>
+            </div>
+            <div>
+                <h6>Use cases</h6>
+                <span>Expense tracking</span>
+                <span>Budget planning</span>
+                <span>Monthly reports</span>
+            </div>
+        </div>
+    </footer>
+</div>
+{% endblock %}

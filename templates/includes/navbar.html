@@ -1,0 +1,55 @@
+<header class="app-topbar">
+    <div class="app-topbar-left">
+        <button class="app-sidebar-toggle" type="button" aria-label="Toggle navigation">
+            <i class="bi bi-list"></i>
+        </button>
+        <form method="get" action="{% url 'finance:search' %}" class="app-topbar-search">
+            <i class="bi bi-search"></i>
+            <input
+                type="search"
+                name="q"
+                class="app-topbar-search-input"
+                placeholder="Search transactions, budgets, or reports"
+                value="{% firstof query '' %}"
+                aria-label="Search transactions, budgets, or reports"
+            >
+            <button type="submit" class="app-topbar-search-btn" aria-label="Search">
+                <i class="bi bi-arrow-right-circle-fill"></i>
+            </button>
+        </form>
+    </div>
+
+    <div class="app-topbar-right">
+        <a href="{% url 'finance:expense_create' %}" class="app-topbar-action d-none d-md-inline-flex">
+            <i class="bi bi-plus-circle"></i>
+            Add expense
+        </a>
+        <a href="{% url 'finance:income_create' %}" class="app-topbar-action d-none d-lg-inline-flex">
+            <i class="bi bi-wallet2"></i>
+            Add income
+        </a>
+        <div class="dropdown">
+            <button class="app-profile-trigger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="app-profile-avatar">{{ user.username|first|upper }}</span>
+                <span class="app-profile-meta">
+                    <strong>{{ user.username }}</strong>
+                    <small>Manage account</small>
+                </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end app-profile-menu">
+                <li><a class="dropdown-item" href="{% url 'finance:profile' %}"><i class="bi bi-person-circle"></i>Profile</a></li>
+                <li><a class="dropdown-item" href="{% url 'finance:reports' %}"><i class="bi bi-graph-up-arrow"></i>Reports</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form method="post" action="{% url 'finance:logout' %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="dropdown-item text-danger">
+                            <i class="bi bi-box-arrow-right"></i>Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</header>
+

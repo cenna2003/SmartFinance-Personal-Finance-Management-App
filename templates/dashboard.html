@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+{% load static finance_ui %}
+
+{% block title %}Dashboard - SmartFinance{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block page_subtitle %}Monitor income, spending, savings, and budget performance with a cleaner monthly command center.{% endblock %}
+{% block page_actions %}{% endblock %}
+
+{% block content %}
+<section class="dashboard-grid">
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="dashboard-hero-card">
+                <div>
+                    <span class="dashboard-hero-chip"><i class="bi bi-lightning-charge-fill"></i>Live financial snapshot</span>
+                    <h2>See your month in one glance.</h2>
+                    <p>Track what came in, what went out, and how close you are to your spending limits with a polished, readable overview.</p>
+                </div>
+                <div class="dashboard-hero-metrics">
+                    <div>
+                        {% if dashboard_stats.budget_remaining < 0 %}
+                        <span>Over budget by</span>
+                        <strong>{{ currency }}{{ dashboard_stats.budget_over_amount|floatformat:0 }}</strong>
+                        {% else %}
+                        <span>Budget remaining</span>
+                        <strong>{{ currency }}{{ dashboard_stats.budget_remaining|floatformat:0 }}</strong>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span>Recent activity</span>
+                        <strong>{{ recent_transactions|length }} items</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <article class="fin-stat-card stat-income">
+                <div class="fin-stat-header">
+                    <span class="fin-stat-badge"><i class="bi bi-graph-up-arrow"></i></span>
+                    <span class="fin-stat-trend text-success">+ Cash in</span>
+                </div>
+                <div class="fin-stat-number stat-counter" data-target="{{ dashboard_stats.total_income|floatformat:0 }}">{{ dashboard_stats.total_income|floatformat:0 }}</div>
+                <div class="fin-stat-label">Total Income</div>
+                <div class="fin-stat-foot">{{ currency }}{{ dashboard_stats.total_income|floatformat:2 }} recorded overall</div>
+            </article>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <article class="fin-stat-card stat-expense">
+                <div class="fin-stat-header">
+                    <span class="fin-stat-badge"><i class="bi bi-cash-stack"></i></span>
+                    <span class="fin-stat-trend text-danger">- Cash out</span>
+                </div>
+                <div class="fin-stat-number stat-counter" data-target="{{ dashboard_stats.total_expenses|floatformat:0 }}">{{ dashboard_stats.total_expenses|floatformat:0 }}</div>
+                <div class="fin-stat-label">Total Expenses</div>
+                <div class="fin-stat-foot">Spending captured across your categories</div>
+            </article>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <article class="fin-stat-card stat-savings">
+                <div class="fin-stat-header">
+                    <span class="fin-stat-badge"><i class="bi bi-piggy-bank-fill"></i></span>
+                    <span class="fin-stat-trend text-primary">Reserve</span>
+                </div>
+                <div class="fin-stat-number stat-counter" data-target="{{ dashboard_stats.net_savings|floatformat:0 }}">{{ dashboard_stats.net_savings|floatformat:0 }}</div>
+                <div class="fin-stat-label">Net Savings</div>
+                <div class="fin-stat-foot">Your net position after expenses</div>
+            </article>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <article class="fin-stat-card stat-budget">
+                <div class="fin-stat-header">
+                    <span class="fin-stat-badge"><i class="bi bi-bullseye"></i></span>
+                    <span class="fin-stat-trend text-warning">Utilization</span>
+                </div>
+                <div class="fin-stat-number stat-counter" data-target="{{ dashboard_stats.budget_utilization|floatformat:0 }}">{{ dashboard_stats.budget_utilization|floatformat:0 }}%</div>
+                <div class="fin-stat-label">Budget Used</div>
+                <div class="fin-stat-foot">
+                    {% if dashboard_stats.budget_remaining < 0 %}
+                    {{ currency }}{{ dashboard_stats.budget_over_amount|floatformat:0 }} over your plan
+                    {% else %}
+                    {{ currency }}{{ dashboard_stats.budget_remaining|floatformat:0 }} left in your plan
+                    {% endif %}
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-xxl-8">
+            <div class="dashboard-panel">
+                <div class="dashboard-panel-header">
+                    <div>
+                        <span class="panel-kicker">Visual analytics</span>
+                        <h3>Income vs expenses</h3>
+                        <p class="analytics-subtitle">Daily cash flow for {{ chart_data.income_expense_chart.month_name }}</p>
+                    </div>
+                    <div class="analytics-header-actions">
+                        <span class="analytics-chip active">Current month</span>
+                        <span class="panel-pill"><i class="bi bi-activity"></i> Updated live</span>
+                    </div>
+                </div>
+                <div class="analytics-summary-grid">
+                    <article class="analytics-summary-card income">
+                        <span>Income</span>
+                        <strong>{{ currency }}{{ dashboard_stats.current_month_income|floatformat:0 }}</strong>
+                    </article>
+                    <article class="analytics-summary-card expense">
+                        <span>Expenses</span>
+                        <strong>{{ currency }}{{ dashboard_stats.current_month_expenses|floatformat:0 }}</strong>
+                    </article>
+                    <article class="analytics-summary-card balance">
+                        <span>Net this month</span>
+                        <strong>{{ currency }}{{ dashboard_stats.current_month_net|floatformat:0 }}</strong>
+                    </article>
+                </div>
+                <div class="dashboard-chart-wrap dashboard-chart-wrap-lg">
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-4">
+            <div class="dashboard-panel dashboard-panel-chart-side">
+                <div class="dashboard-panel-header">
+                    <div>
+                        <span class="panel-kicker">Category mix</span>
+                        <h3>Expense categories</h3>
+                    </div>
+                    <span class="panel-pill"><i class="bi bi-pie-chart-fill"></i> Top spend groups</span>
+                </div>
+                {% if chart_data.expense_chart.data %}
+                <div class="dashboard-chart-wrap dashboard-chart-wrap-side">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+                {% else %}
+                <div class="dashboard-empty">
+                    <i class="bi bi-pie-chart"></i>
+                    <h6>No category data yet</h6>
+                    <p>Add current-month expenses to see the category distribution.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-xl-5">
+            <div class="dashboard-panel">
+                <div class="dashboard-panel-header">
+                    <div>
+                        <span class="panel-kicker">Budget health</span>
+                        <h3>Monthly allocation</h3>
+                    </div>
+                    <span class="panel-pill"><i class="bi bi-speedometer2"></i> {{ dashboard_stats.budget_utilization|floatformat:0 }}% used</span>
+                </div>
+                <div class="budget-meter-card">
+                    <div class="budget-meter-meta">
+                        <div>
+                            <span>Spent</span>
+                            <strong>{{ dashboard_stats.budget_utilization|floatformat:0 }}%</strong>
+                        </div>
+                        <div>
+                            {% if dashboard_stats.budget_remaining < 0 %}
+                            <span>Over budget</span>
+                            <strong>{{ currency }}{{ dashboard_stats.budget_over_amount|floatformat:0 }}</strong>
+                            {% else %}
+                            <span>Remaining</span>
+                            <strong>{{ currency }}{{ dashboard_stats.budget_remaining|floatformat:0 }}</strong>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="budget-meter-track">
+                        <div class="budget-meter-fill" style="width: {{ dashboard_stats.budget_utilization_progress }}%"></div>
+                    </div>
+                    {% if dashboard_stats.budget_utilization > 80 %}
+                    <div class="budget-warning-banner">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        {% if dashboard_stats.budget_remaining < 0 %}
+                        <span>You’re over budget this month by {{ currency }}{{ dashboard_stats.budget_over_amount|floatformat:0 }}. Review recent expenses closely.</span>
+                        {% else %}
+                        <span>You’re approaching your monthly budget limit. Review recent expenses closely.</span>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <div class="budget-success-banner">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Your current spending pace is still within a comfortable range.</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-7">
+            <div class="dashboard-panel dashboard-panel-insights">
+                <div class="dashboard-panel-header">
+                    <div>
+                        <span class="panel-kicker">AI-style guidance</span>
+                        <h3>Smart insights</h3>
+                    </div>
+                </div>
+                <div class="insight-stack">
+                    {% for insight in insights %}
+                    <article class="insight-banner">
+                        <span class="insight-banner-icon"><i class="bi bi-stars"></i></span>
+                        <p>{{ insight }}</p>
+                    </article>
+                    {% empty %}
+                    <div class="dashboard-empty">
+                        <i class="bi bi-lightbulb"></i>
+                        <h6>No insights yet</h6>
+                        <p>Add some transactions to unlock spending trends and recommendations.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-12">
+            <div class="dashboard-panel">
+                <div class="dashboard-panel-header">
+                    <div>
+                        <span class="panel-kicker">Recent activity</span>
+                        <h3>Latest transactions</h3>
+                    </div>
+                    <a href="{% url 'finance:expense_list' %}" class="panel-link">View all</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table finance-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for txn in recent_transactions %}
+                            <tr>
+                                <td>
+                                    <div class="transaction-cell">
+                                        <span class="transaction-icon category-theme-{{ txn.category|category_theme }}">
+                                            <i class="{{ txn.category|category_icon_class }}"></i>
+                                        </span>
+                                        <div>
+                                            <div class="fw-semibold text-dark">{{ txn.title }}</div>
+                                            <small class="text-muted">{{ txn.category.name|default:"Uncategorized" }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if txn.amount %}
+                                    <span class="transaction-amount {% if txn.transaction_type == 'Expense' %}expense{% else %}income{% endif %}">
+                                        {% if txn.transaction_type == 'Expense' %}-{% endif %}{{ currency }}{{ txn.amount|floatformat:2 }}
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ txn.date|date:"M d, Y" }}</td>
+                                <td>
+                                    <span class="table-type-pill {% if txn.transaction_type == 'Expense' %}expense{% else %}income{% endif %}">
+                                        {{ txn.transaction_type }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4">
+                                    <div class="dashboard-empty dashboard-empty-table">
+                                        <i class="bi bi-receipt"></i>
+                                        <h6>No transactions yet</h6>
+                                        <p>Start by adding your first income or expense to populate this table.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{ chart_data.income_expense_chart|json_script:"incomeExpenseChartData" }}
+{{ chart_data.expense_chart|json_script:"expenseCategoryChartData" }}
+{% endblock %}

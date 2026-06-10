@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load finance_ui %}
+
+{% block title %}Search - SmartFinance{% endblock %}
+{% block page_heading %}Search{% endblock %}
+{% block page_subtitle %}Find transactions, budgets, and reporting shortcuts from one place.{% endblock %}
+
+{% block content %}
+<section class="search-page">
+    <div class="card-modern search-page-card">
+        <div class="search-page-header">
+            <h3>Results for{% if query %} "{{ query }}"{% else %} your search{% endif %}</h3>
+            {% if not query %}
+            <p>Type a keyword in the top bar to search expenses, income records, budgets, and report links.</p>
+            {% endif %}
+        </div>
+
+        {% if query %}
+            {% if has_results %}
+            <div class="search-results-grid">
+                <section class="search-result-section">
+                    <h4>Expenses</h4>
+                    {% for expense in expense_results %}
+                    <a href="{% url 'finance:expense_detail' expense.pk %}" class="search-result-item">
+                        <span class="transaction-icon category-theme-{{ expense.category|category_theme }}">
+                            <i class="{{ expense.category|category_icon_class }}"></i>
+                        </span>
+                        <div>
+                            <strong>{{ expense.title }}</strong>
+                            <span>{{ expense.date|date:"M d, Y" }} · {{ expense.category.name|default:"Uncategorized" }}</span>
+                        </div>
+                        <b class="text-danger">-{{ currency }}{{ expense.amount|floatformat:2 }}</b>
+                    </a>
+                    {% empty %}
+                    <div class="search-empty-row">No expenses matched.</div>
+                    {% endfor %}
+                </section>
+
+                <section class="search-result-section">
+                    <h4>Income</h4>
+                    {% for income in income_results %}
+                    <div class="search-result-item">
+                        <span class="transaction-icon category-theme-{{ income.category|category_theme }}">
+                            <i class="{{ income.category|category_icon_class }}"></i>
+                        </span>
+                        <div>
+                            <strong>{{ income.title }}</strong>
+                            <span>{{ income.date|date:"M d, Y" }} · {{ income.source|default:"No source" }}</span>
+                        </div>
+                        <b class="text-success">{{ currency }}{{ income.amount|floatformat:2 }}</b>
+                    </div>
+                    {% empty %}
+                    <div class="search-empty-row">No income records matched.</div>
+                    {% endfor %}
+                </section>
+
+                <section class="search-result-section">
+                    <h4>Budgets</h4>
+                    {% for item in budget_results %}
+                    <a href="{% url 'finance:budget_update' item.pk %}" class="search-result-item">
+                        <span class="search-result-icon budget"><i class="bi bi-bullseye"></i></span>
+                        <div>
+                            <strong>{{ item.category|default:"Overall Budget" }}</strong>
+                            <span>{{ item.month }}/{{ item.year }} · alert at {{ item.alert_threshold }}%</span>
+                        </div>
+                        <b>{{ currency }}{{ item.amount|floatformat:2 }}</b>
+                    </a>
+                    {% empty %}
+                    <div class="search-empty-row">No budgets matched.</div>
+                    {% endfor %}
+                </section>
+
+                <section class="search-result-section">
+                    <h4>Reports</h4>
+                    {% if show_report_links %}
+                    {% for report in report_links %}
+                    <a href="{{ report.url }}" class="search-result-item">
+                        <span class="search-result-icon report"><i class="bi bi-file-earmark-bar-graph"></i></span>
+                        <div>
+                            <strong>{{ report.label }}</strong>
+                            <span>Open reporting tools and exports</span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                    {% else %}
+                    <div class="search-empty-row">No report shortcuts matched.</div>
+                    {% endif %}
+                </section>
+            </div>
+            {% else %}
+            <div class="dashboard-empty">
+                <i class="bi bi-search"></i>
+                <h6>No matches found</h6>
+                <p>Try a different keyword for transactions, categories, budgets, or reports.</p>
+            </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

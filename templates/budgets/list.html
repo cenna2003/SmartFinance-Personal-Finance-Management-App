@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Budgets - SmartFinance{% endblock %}
+{% block page_heading %}Budgets{% endblock %}
+{% block page_subtitle %}Track each category budget, compare spending against limits, and catch overspending early.{% endblock %}
+{% block page_actions %}
+<a href="{% url 'finance:budget_create' %}" class="btn btn-primary app-action-btn">
+    <i class="bi bi-plus-circle"></i>
+    Create Budget
+</a>
+{% endblock %}
+
+{% block content %}
+<section class="budget-page">
+    <div class="budget-progress-card card-modern">
+        <div class="budget-progress-header">
+            <div>
+                <span class="panel-kicker">Monthly overview</span>
+                <h3>Budget Progress</h3>
+            </div>
+        </div>
+
+        {% if budget_cards %}
+        <div class="budget-progress-list">
+            {% for item in budget_cards %}
+            <article class="budget-progress-item">
+                <div class="budget-progress-row">
+                    <div>
+                        <h4>{{ item.budget.category|default:"Overall Budget" }}</h4>
+                        <span>{{ item.budget.month }}/{{ item.budget.year }}</span>
+                    </div>
+                    <strong>{{ currency }}{{ item.spent|floatformat:0 }} / {{ currency }}{{ item.budget.amount|floatformat:0 }}</strong>
+                </div>
+
+                <div class="budget-progress-track">
+                    <div class="budget-progress-fill budget-progress-fill-{{ item.status }}" style="width: {{ item.progress_width }}%"></div>
+                </div>
+
+                <div class="budget-progress-actions">
+                    <span class="budget-progress-pill budget-progress-pill-{{ item.status }}">
+                        {{ item.budget.utilization|floatformat:0 }}% used
+                    </span>
+                    <div class="budget-inline-actions">
+                        <a href="{% url 'finance:budget_update' item.budget.pk %}" class="btn btn-sm btn-outline-success">Edit</a>
+                        <a href="{% url 'finance:budget_delete' item.budget.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </div>
+                </div>
+
+                {% if item.status == 'danger' %}
+                <div class="budget-status-banner danger">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>Warning: You've exceeded your {{ item.budget.category|default:"overall" }} budget by {{ currency }}{{ item.over_budget_amount|floatformat:0 }}.</span>
+                </div>
+                {% elif item.status == 'warning' %}
+                <div class="budget-status-banner warning">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Caution: You are close to the alert threshold with {{ currency }}{{ item.remaining_amount|floatformat:0 }} remaining.</span>
+                </div>
+                {% else %}
+                <div class="budget-status-banner success">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>On track: {{ currency }}{{ item.remaining_amount|floatformat:0 }} is still available in this budget.</span>
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="budget-empty-state">
+            <i class="bi bi-pie-chart"></i>
+            <h5>No budgets created yet</h5>
+            <p>Create your first budget to start tracking category limits and spending progress.</p>
+            <a href="{% url 'finance:budget_create' %}" class="btn btn-primary">Create First Budget</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

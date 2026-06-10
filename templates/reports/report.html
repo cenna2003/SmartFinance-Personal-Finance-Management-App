@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - SmartFinance{% endblock %}
+{% block page_heading %}Reports{% endblock %}
+{% block page_subtitle %}Review income and expenses for a custom time period, then export the filtered data.{% endblock %}
+{% block page_actions %}
+<a href="{% url 'finance:export_csv' %}{{ export_query }}" class="btn btn-success">Export CSV</a>
+<a href="{% url 'finance:export_pdf' %}{{ export_query }}" class="btn btn-outline-primary">Export PDF</a>
+{% endblock %}
+
+{% block content %}
+<div class="card-modern mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label for="start_date" class="form-label fw-semibold">Start date</label>
+            <input
+                type="date"
+                id="start_date"
+                name="start_date"
+                class="form-control"
+                value="{{ start_date_value }}"
+            >
+        </div>
+        <div class="col-md-4">
+            <label for="end_date" class="form-label fw-semibold">End date</label>
+            <input
+                type="date"
+                id="end_date"
+                name="end_date"
+                class="form-control"
+                value="{{ end_date_value }}"
+            >
+        </div>
+        <div class="col-md-4">
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Apply Filter</button>
+                <a href="{% url 'finance:reports' %}" class="btn btn-outline-secondary">Clear</a>
+            </div>
+        </div>
+    </form>
+
+    <div class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+        <div class="text-muted">
+            <strong class="text-dark">Selected period:</strong> {{ period_label }}
+        </div>
+        <div class="text-muted">
+            {{ transaction_count }} transaction{{ transaction_count|pluralize }} found
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card h-100 text-center">
+            <div class="stat-number text-success">{{ currency }}{{ report_stats.total_income|floatformat:2 }}</div>
+            <div class="stat-label">Income In Period</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100 text-center">
+            <div class="stat-number text-danger">{{ currency }}{{ report_stats.total_expenses|floatformat:2 }}</div>
+            <div class="stat-label">Expenses In Period</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100 text-center">
+            <div class="stat-number text-primary">{{ currency }}{{ report_stats.net_savings|floatformat:2 }}</div>
+            <div class="stat-label">Net Savings</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-modern">
+    <div class="card-header bg-transparent border-bottom pb-0">
+        <h5 class="card-title mb-0 fw-bold">Transactions In Selected Period</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for txn in report_transactions %}
+                <tr>
+                    <td class="fw-bold">{{ txn.title }}</td>
+                    <td>{{ txn.transaction_type }}</td>
+                    <td>{{ txn.date|date:"M d, Y" }}</td>
+                    <td class="{% if txn.transaction_type == 'Expense' %}text-danger{% else %}text-success{% endif %}">
+                        {% if txn.transaction_type == 'Expense' %}-{% endif %}{{ currency }}{{ txn.amount|floatformat:2 }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-5">No transactions found for this period.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

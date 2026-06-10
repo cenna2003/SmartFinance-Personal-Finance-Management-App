@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load finance_ui %}
+
+{% block title %}Income - SmartFinance{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h1 fw-bold mb-0">My Income</h2>
+    <a href="{% url 'finance:income_create' %}" class="btn btn-primary btn-lg">Add Income</a>
+</div>
+
+<div class="card-modern">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Source</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for income in incomes %}
+                <tr>
+                    <td>{{ income.date|date:"M d, Y" }}</td>
+                    <td class="fw-bold">{{ income.title }}</td>
+                    <td>
+                        <span class="category-chip category-theme-{{ income.category|category_theme }}">
+                            <span class="category-chip-icon">
+                                <i class="{{ income.category|category_icon_class }}"></i>
+                            </span>
+                            <span>{{ income.category.name|default:"Uncategorized" }}</span>
+                        </span>
+                    </td>
+                    <td>{{ income.source|default:"-" }}</td>
+                    <td class="text-success fw-bold">{{ currency }}{{ income.amount|floatformat:2 }}</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'finance:income_update' income.pk %}" class="btn btn-sm btn-outline-success">Edit</a>
+                            <a href="{% url 'finance:income_delete' income.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <h5 class="mb-3">No income records yet</h5>
+                        <a href="{% url 'finance:income_create' %}" class="btn btn-primary">Add First Income</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

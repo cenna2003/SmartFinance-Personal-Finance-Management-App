@@ -1,0 +1,102 @@
+{% extends 'public_base.html' %}
+
+{% block title %}Login - SmartFinance{% endblock %}
+{% block body_class %}public-page auth-page{% endblock %}
+
+{% block content %}
+<section class="auth-showcase-shell">
+    <div class="container auth-showcase-container">
+        <div class="auth-showcase-card auth-showcase-card-login">
+            <div class="auth-showcase-form-column">
+                <a href="{% url 'finance:landing' %}" class="auth-showcase-brand">
+                    <span class="auth-brand-icon"><i class="fas fa-chart-line"></i></span>
+                    <span>SmartFinance</span>
+                </a>
+
+                <div class="auth-showcase-header">
+                    <h1>Login</h1>
+                    <p>
+                        Welcome back.
+                        <span>Need an account? <a href="{% url 'finance:signup' %}">Sign up here</a></span>
+                    </p>
+                </div>
+
+                <form method="post" class="auth-showcase-form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger auth-alert mb-3" role="alert">
+                            Invalid username or password. Please try again.
+                        </div>
+                    {% endif %}
+
+                    <div class="auth-showcase-field">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+                        <input
+                            type="text"
+                            name="{{ form.username.html_name }}"
+                            id="{{ form.username.id_for_label }}"
+                            class="form-control auth-showcase-input{% if form.username.errors %} is-invalid{% endif %}"
+                            value="{{ form.username.value|default_if_none:'' }}"
+                            placeholder="Enter your username"
+                            required
+                        >
+                        {% for error in form.username.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="auth-showcase-field">
+                        <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+                        <input
+                            type="password"
+                            name="{{ form.password.html_name }}"
+                            id="{{ form.password.id_for_label }}"
+                            class="form-control auth-showcase-input{% if form.password.errors %} is-invalid{% endif %}"
+                            placeholder="Enter your password"
+                            required
+                        >
+                        {% for error in form.password.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                    {% endif %}
+
+                    <div class="auth-showcase-links">
+                        <a href="{% url 'finance:password_reset' %}">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn auth-showcase-submit">Login</button>
+                </form>
+            </div>
+
+            <div class="auth-showcase-visual-column">
+                <div class="auth-illustration">
+                    <div class="auth-orbit auth-orbit-a"></div>
+                    <div class="auth-orbit auth-orbit-b"></div>
+                    <div class="auth-device">
+                        <div class="auth-device-screen">
+                            <div class="auth-device-avatar"></div>
+                            <div class="auth-device-line"></div>
+                            <div class="auth-device-line short"></div>
+                            <div class="auth-device-check"></div>
+                        </div>
+                    </div>
+                    <div class="auth-floor"></div>
+                    <div class="auth-person">
+                        <span class="head"></span>
+                        <span class="body"></span>
+                        <span class="arm"></span>
+                        <span class="leg leg-a"></span>
+                        <span class="leg leg-b"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

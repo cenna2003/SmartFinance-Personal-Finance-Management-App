@@ -1,0 +1,104 @@
+{% extends 'public_base.html' %}
+
+{% block title %}Sign Up - SmartFinance{% endblock %}
+{% block body_class %}public-page auth-page{% endblock %}
+
+{% block content %}
+<section class="auth-showcase-shell">
+    <div class="container auth-showcase-container">
+        <div class="auth-showcase-card">
+            <div class="auth-showcase-form-column">
+                <a href="{% url 'finance:landing' %}" class="auth-showcase-brand">
+                    <span class="auth-brand-icon"><i class="fas fa-chart-line"></i></span>
+                    <span>SmartFinance</span>
+                </a>
+
+                <div class="auth-showcase-header">
+                    <h1>Sign up</h1>
+                    <p>
+                        Already have an account?
+                        <span><a href="{% url 'finance:login' %}">Login here</a></span>
+                    </p>
+                </div>
+
+                <form method="post" class="auth-showcase-form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger auth-alert mb-3" role="alert">
+                            Please review the information below and correct the highlighted fields.
+                        </div>
+                    {% endif %}
+
+                    <div class="auth-showcase-field">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">Name</label>
+                        {{ form.username }}
+                        {% for error in form.username.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="auth-showcase-field">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">Email id</label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="auth-showcase-field">
+                        <label for="{{ form.password1.id_for_label }}" class="form-label">Password</label>
+                        {{ form.password1 }}
+                        {% for error in form.password1.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="auth-showcase-field">
+                        <label for="{{ form.password2.id_for_label }}" class="form-label">Confirm password</label>
+                        {{ form.password2 }}
+                        {% for error in form.password2.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <label class="auth-showcase-note">
+                        <input type="checkbox" checked disabled>
+                        <span>By signing up you agree to receive updates and special offers.</span>
+                    </label>
+
+                    {% if form.password1.help_text %}
+                        <div class="auth-helptext auth-showcase-helptext">{{ form.password1.help_text|safe }}</div>
+                    {% endif %}
+
+                    <button type="submit" class="btn auth-showcase-submit">Submit</button>
+                </form>
+            </div>
+
+            <div class="auth-showcase-visual-column">
+                <div class="auth-illustration">
+                    <div class="auth-orbit auth-orbit-a"></div>
+                    <div class="auth-orbit auth-orbit-b"></div>
+                    <div class="auth-device">
+                        <div class="auth-device-screen">
+                            <div class="auth-device-avatar"></div>
+                            <div class="auth-device-line"></div>
+                            <div class="auth-device-line short"></div>
+                            <div class="auth-device-check"></div>
+                        </div>
+                    </div>
+                    <div class="auth-floor"></div>
+                    <div class="auth-person">
+                        <span class="head"></span>
+                        <span class="body"></span>
+                        <span class="arm"></span>
+                        <span class="leg leg-a"></span>
+                        <span class="leg leg-b"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

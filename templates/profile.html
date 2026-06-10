@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - SmartFinance{% endblock %}
+{% block page_heading %}Profile{% endblock %}
+{% block page_subtitle %}Manage your account details, money preferences, and recent activity in one place.{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-layout">
+        <div class="profile-main-column">
+            <section class="card-modern profile-card profile-account-card">
+                <div class="profile-card-header">
+                    <h4 class="profile-card-title">
+                        <i class="fas fa-user-circle text-primary"></i>
+                        My Profile
+                    </h4>
+                </div>
+
+                <div class="profile-account-grid">
+                    <div class="profile-identity-panel">
+                        {% if profile.profile_image %}
+                            <img src="{{ profile.profile_image.url }}" alt="Profile" class="profile-avatar-image">
+                        {% else %}
+                            <div class="profile-avatar-fallback">
+                                {{ profile.user.username.0|upper }}
+                            </div>
+                        {% endif %}
+
+                        <a href="{% url 'finance:profile_update' %}" class="btn btn-outline-primary profile-edit-btn">
+                            <i class="fas fa-edit me-1"></i>Edit Profile
+                        </a>
+                    </div>
+
+                    <div class="profile-details-grid">
+                        <div class="profile-data-item">
+                            <span class="profile-data-label">Username</span>
+                            <p class="profile-data-value">{{ profile.user.username }}</p>
+                        </div>
+                        <div class="profile-data-item">
+                            <span class="profile-data-label">Email</span>
+                            <p class="profile-data-value profile-break">{{ profile.user.email }}</p>
+                        </div>
+                        <div class="profile-data-item">
+                            <span class="profile-data-label">Phone</span>
+                            <p class="profile-data-value">{{ profile.phone|default:"Not set" }}</p>
+                        </div>
+                        <div class="profile-data-item">
+                            <span class="profile-data-label">Currency</span>
+                            <p class="profile-data-value">{{ profile.currency_preference }}</p>
+                        </div>
+                        <div class="profile-data-item profile-data-item-wide">
+                            <span class="profile-data-label">Monthly Savings Goal</span>
+                            <p class="profile-data-value profile-data-value-accent">
+                                {{ profile.currency_preference }}{{ profile.monthly_saving_goal|floatformat:0 }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card-modern profile-card">
+                <div class="profile-card-header">
+                    <h5 class="profile-card-title">
+                        <i class="fas fa-chart-bar text-success"></i>
+                        Financial Summary
+                    </h5>
+                </div>
+
+                <div class="profile-summary-grid">
+                    <article class="profile-summary-item">
+                        <strong class="profile-summary-value text-success">{{ currency }}{{ dashboard_stats.total_income|floatformat:0 }}</strong>
+                        <span class="profile-summary-label">Total Income</span>
+                    </article>
+                    <article class="profile-summary-item">
+                        <strong class="profile-summary-value text-danger">{{ currency }}{{ dashboard_stats.total_expenses|floatformat:0 }}</strong>
+                        <span class="profile-summary-label">Total Expenses</span>
+                    </article>
+                    <article class="profile-summary-item">
+                        <strong class="profile-summary-value {% if dashboard_stats.net_savings < 0 %}text-primary{% else %}text-success{% endif %}">
+                            {{ currency }}{{ dashboard_stats.net_savings|floatformat:0 }}
+                        </strong>
+                        <span class="profile-summary-label">Net Savings</span>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <aside class="profile-side-column">
+            <section class="card-modern profile-card profile-budget-card">
+                <div class="profile-card-header">
+                    <h6 class="profile-card-title">Budget Progress</h6>
+                </div>
+
+                <div class="profile-budget-meta">
+                    <span>Budget Used</span>
+                    <strong>{{ dashboard_stats.budget_utilization|floatformat:0 }}%</strong>
+                </div>
+
+                <div class="progress profile-budget-progress">
+                    <div class="progress-bar bg-gradient-primary" role="progressbar" style="width: {{ dashboard_stats.budget_utilization_progress }}%" aria-valuenow="{{ dashboard_stats.budget_utilization_progress }}" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+
+                {% if dashboard_stats.budget_remaining < 0 %}
+                <p class="profile-budget-remaining">{{ currency }}{{ dashboard_stats.budget_over_amount|floatformat:0 }} over budget</p>
+                {% else %}
+                <p class="profile-budget-remaining">{{ currency }}{{ dashboard_stats.budget_remaining|floatformat:0 }} remaining</p>
+                {% endif %}
+            </section>
+
+            <section class="card-modern profile-card">
+                <div class="profile-card-header">
+                    <h6 class="profile-card-title">Recent Activity</h6>
+                </div>
+
+                <div class="profile-activity-list">
+                    {% for txn in recent_transactions %}
+                    <div class="profile-activity-item">
+                        <div class="profile-activity-copy">
+                            <strong class="profile-break">{{ txn.title }}</strong>
+                            <span>{{ txn.date|date:"M d, Y" }}</span>
+                        </div>
+                        <span class="profile-activity-amount {% if txn.transaction_type == 'Expense' %}text-danger{% else %}text-success{% endif %}">
+                            {% if txn.transaction_type == 'Expense' %}-{% endif %}{{ txn.amount|floatformat:0 }} {{ currency }}
+                        </span>
+                    </div>
+                    {% empty %}
+                    <div class="profile-activity-empty">
+                        <i class="fas fa-clock"></i>
+                        <p>No recent activity</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </aside>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+<div class="sidebar-brand">
+    <a href="{% url 'finance:dashboard' %}" class="sidebar-brand-link">
+        <span class="sidebar-brand-mark"><i class="bi bi-graph-up-arrow"></i></span>
+        <span class="sidebar-brand-copy">
+            <strong>SmartFinance</strong>
+            <small>Personal finance workspace</small>
+        </span>
+    </a>
+</div>
+
+<div class="sidebar-section">
+    <span class="sidebar-section-label">Navigation</span>
+    <nav class="sidebar-nav">
+        <a href="{% url 'finance:dashboard' %}" class="sidebar-nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="{% url 'finance:expense_list' %}" class="sidebar-nav-link {% if request.resolver_match.url_name == 'expense_list' or request.resolver_match.url_name == 'expense_create' or request.resolver_match.url_name == 'expense_update' or request.resolver_match.url_name == 'expense_detail' %}active{% endif %}">
+            <i class="bi bi-receipt-cutoff"></i>
+            <span>Expenses</span>
+        </a>
+        <a href="{% url 'finance:income_list' %}" class="sidebar-nav-link {% if request.resolver_match.url_name == 'income_list' or request.resolver_match.url_name == 'income_create' or request.resolver_match.url_name == 'income_update' %}active{% endif %}">
+            <i class="bi bi-wallet-fill"></i>
+            <span>Income</span>
+        </a>
+        <a href="{% url 'finance:budget_list' %}" class="sidebar-nav-link {% if request.resolver_match.url_name == 'budget_list' or request.resolver_match.url_name == 'budget_create' or request.resolver_match.url_name == 'budget_update' %}active{% endif %}">
+            <i class="bi bi-pie-chart-fill"></i>
+            <span>Budgets</span>
+        </a>
+        <a href="{% url 'finance:reports' %}" class="sidebar-nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Reports</span>
+        </a>
+        <a href="{% url 'finance:profile' %}" class="sidebar-nav-link {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'profile_update' %}active{% endif %}">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+</div>
+
+<div class="sidebar-section">
+    <span class="sidebar-section-label">Quick actions</span>
+    <div class="sidebar-quick-grid">
+        <a href="{% url 'finance:expense_create' %}" class="sidebar-quick-card">
+            <span class="quick-card-icon bg-soft-danger"><i class="bi bi-dash-circle-fill"></i></span>
+            <strong>Add expense</strong>
+            <small>Track spending fast</small>
+        </a>
+        <a href="{% url 'finance:income_create' %}" class="sidebar-quick-card">
+            <span class="quick-card-icon bg-soft-success"><i class="bi bi-plus-circle-fill"></i></span>
+            <strong>Add income</strong>
+            <small>Record a payment</small>
+        </a>
+        <a href="{% url 'finance:budget_create' %}" class="sidebar-quick-card">
+            <span class="quick-card-icon bg-soft-warning"><i class="bi bi-bullseye"></i></span>
+            <strong>Set budget</strong>
+            <small>Plan your month</small>
+        </a>
+    </div>
+</div>
+
+{% if dashboard_stats.budget_utilization > 80 %}
+<div class="sidebar-budget-alert">
+    <div class="sidebar-budget-alert-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+    <div>
+        <strong>Budget warning</strong>
+        <p>You have used {{ dashboard_stats.budget_utilization|floatformat:0 }}% of your budget.</p>
+    </div>
+</div>
+{% endif %}
+
